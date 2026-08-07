@@ -7,21 +7,15 @@ prev_rx=0
 prev_tx=0
 prev_iface=""
 
-human() {
-    awk -v b="$1" 'BEGIN {
-        split("B K M G", u, " ")
-        i = 1
-        x = b
-        while (x >= 1024 && i < 4) { x /= 1024; i++ }
-        printf "%.1f%s/s", x, u[i]
-    }'
+kbs() {
+    awk -v b="$1" 'BEGIN { printf "%6.1fKB/s", b/1024 }'
 }
 
 json() {
     printf '{"text": "%s", "tooltip": "%s"}\n' "$1" "$2"
 }
 
-json "󰇚 … 󰕒 …" "detecting interface"
+json "󰇚 $(kbs 0) 󰕒 $(kbs 0)" "detecting interface"
 
 while true; do
     iface=$(ip route get 1.1.1.1 2>/dev/null | awk '{for (i=1;i<=NF;i++) if ($i=="dev") print $(i+1)}')
@@ -39,7 +33,7 @@ while true; do
     if [ "$iface" = "$prev_iface" ]; then
         down=$(( (rx - prev_rx) / interval ))
         up=$(( (tx - prev_tx) / interval ))
-        json "󰇚 $(human "$down") 󰕒 $(human "$up")" "$iface"
+        json "󰇚 $(kbs "$down") 󰕒 $(kbs "$up")" "$iface"
     fi
 
     prev_rx=$rx
