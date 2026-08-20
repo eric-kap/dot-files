@@ -95,3 +95,8 @@ alias cldev='claude --permission-mode acceptEdits "/good-dev"'
 export PATH="/home/eric/.pixi/bin:$PATH"
 
 [[ -f ~/.hmnd-eric/zshrc ]] && source ~/.hmnd-eric/zshrc
+
+if [[ -z "$TMUX" ]]; then
+  echo "\n -- tmux sessions --"
+  tmux list-sessions
+fi
