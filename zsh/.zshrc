@@ -72,7 +72,7 @@ if ! pgrep -u "$USER" ssh-agent > /dev/null; then
   eval "$(ssh-agent -s)"
 fi
 if [ -z "$SSH_AUTH_SOCK" ]; then
-  export SSH_AUTH_SOCK=$(find /tmp/ssh-* -type s 2>/dev/null | head -n 1)
+  export SSH_AUTH_SOCK=$(find /tmp -maxdepth 1 -name 'ssh-*' -type s 2>/dev/null | head -n 1)
 fi
 ssh-add -l &>/dev/null || ssh-add ~/.ssh/id_ed25519 2>/dev/null
 
@@ -100,3 +100,4 @@ if [[ -z "$TMUX" ]]; then
   echo "\n -- tmux sessions --"
   tmux list-sessions
 fi
+eval "$(/home/eric/.local/bin/mise activate zsh)"
