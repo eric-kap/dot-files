@@ -44,5 +44,6 @@
     "clangd-lsp@claude-plugins-official": true
   },
   "theme": "dark",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "skipDangerousModePermissionPrompt": true
 }
