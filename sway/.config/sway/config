@@ -4,7 +4,7 @@ set $term wezterm
 set $menu wofi --show drun
 
 # ── Outputs / Workspaces ──────────────────────────────────────────────────────
-# Detected and configured dynamically in startup.sh
+# Detected and configured dynamically in outputs.sh (re-run on reload)
 
 # ── App assignments ───────────────────────────────────────────────────────────
 assign [app_id="slack"]                  workspace 1
@@ -13,6 +13,7 @@ assign [app_id="org.wezfurlong.wezterm"] workspace 2
 assign [app_id="firefox_firefox"]        workspace 3
 
 # ── Startup ───────────────────────────────────────────────────────────────────
+exec_always ~/.config/sway/outputs.sh
 exec ~/.config/sway/startup.sh
 
 # ── Key bindings ──────────────────────────────────────────────────────────────
