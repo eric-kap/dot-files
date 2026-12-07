@@ -101,3 +101,4 @@ if [[ -z "$TMUX" ]]; then
   tmux list-sessions
 fi
 eval "$(/home/eric/.local/bin/mise activate zsh)"
+eval "$(pixi completion -s zsh)"
